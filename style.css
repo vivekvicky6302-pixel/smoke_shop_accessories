@@ -1,0 +1,83 @@
+:root { --neon: #00ff88; --dark: #000; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #f4f7f6; color: #333; }
+.container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+
+/* LOGO CLOCKWISE NEON */
+.neon-wrapper { padding: 3px; border-radius: 6px; position: relative; display: inline-block; background: #000; overflow: hidden; }
+.neon-wrapper::before {
+    content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: conic-gradient(transparent, transparent, transparent, var(--neon));
+    animation: rotate 4s linear infinite;
+}
+@keyframes rotate { 100% { transform: rotate(360deg); } }
+.logo-main { text-decoration: none; font-family: 'Bebas Neue', cursive; font-size: 1.8rem; color: var(--neon); background: #000; position: relative; z-index: 1; display: block; padding: 8px 15px; text-shadow: 0 0 10px var(--neon); }
+
+/* SMART HEADER */
+.navbar { background: #000; padding: 15px 0; position: fixed; top: 0; width: 100%; z-index: 1000; transition: 0.3s; border-bottom: 1px solid #222; }
+.nav-hidden { transform: translateY(-100%); }
+.nav-flex { display: flex; justify-content: space-between; align-items: center; }
+
+/* ENLARGED SEARCH */
+.enlarged-search { flex-grow: 1; margin: 0 40px; max-width: 600px; display: flex; align-items: center; background: #111; border: 1px solid #333; padding: 10px 20px; border-radius: 4px; }
+.enlarged-search input { background: transparent; border: none; color: #fff; width: 100%; outline: none; margin-left: 10px; font-size: 0.95rem; }
+
+/* DROPDOWN & BUTTONS */
+.nav-right { display: flex; gap: 12px; }
+.dropdown { position: relative; display: inline-block; }
+.dropdown-content { display: none; position: absolute; background: #111; min-width: 160px; right: 0; border: 1px solid #333; z-index: 10; }
+.dropdown:hover .dropdown-content { display: block; }
+.dropdown-content a { color: white; padding: 12px; text-decoration: none; display: block; font-size: 0.8rem; }
+.dropdown-content a:hover { color: var(--neon); background: #1a1a1a; }
+
+.btn-glow { background: #000; color: #fff; border: 1px solid #444; padding: 10px 15px; font-weight: 800; cursor: pointer; transition: 0.3s; font-size: 0.7rem; border-radius: 4px; }
+.btn-glow:hover { border-color: var(--neon); color: var(--neon); box-shadow: 0 0 10px var(--neon); }
+
+/* CATEGORY BAR */
+.cat-bar { background: #fff; padding: 100px 0 15px 0; border-bottom: 1px solid #eee; }
+.cat-flex { display: flex; gap: 10px; }
+
+/* PRODUCT CARDS */
+.main-content { padding-top: 30px; padding-bottom: 50px; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+.product-card { background: #fff; border: 2px solid #eee; border-radius: 8px; overflow: hidden; transition: 0.3s; display: flex; flex-direction: column; }
+.product-card:hover { border-color: var(--neon); box-shadow: 0 0 15px rgba(0, 255, 136, 0.3); transform: translateY(-5px); }
+.p-image { width: 100%; height: 230px; object-fit: contain; padding: 20px; background: #fff; border-bottom: 1px solid #f9f9f9; }
+.p-info { padding: 20px; flex-grow: 1; }
+.p-sku { font-size: 0.7rem; color: #aaa; font-weight: bold; }
+.p-name { font-size: 1rem; font-weight: 700; margin: 5px 0 10px 0; height: 2.8rem; overflow: hidden; color: #222; }
+.p-price { font-size: 1.4rem; font-weight: 800; color: #d63031; margin-bottom: 15px; }
+
+/* FOOTER - UPDATED FOR READABILITY */
+.footer { background: #000; color: #bbb; padding: 60px 0; border-top: 1px solid #222; }
+.footer-grid { display: flex; justify-content: space-between; gap: 30px; }
+.footer-col { flex: 1; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.footer h3 { 
+    color: #fff; 
+    font-family: 'Bebas Neue'; 
+    margin-bottom: 15px; 
+    font-size: 1.4rem; 
+    letter-spacing: 1.5px; 
+    font-weight: 400; /* Made heading lighter for readability */
+}
+.footer p { 
+    font-size: 0.9rem; 
+    line-height: 1.6; 
+    font-weight: 400; /* Regular weight for text */
+}
+
+.btn-glow-footer { background: #000; color: #fff; border: 1px solid #444; padding: 10px 20px; cursor: pointer; transition: 0.3s; margin-top: 15px; font-weight: 800; border-radius: 4px; }
+.btn-glow-footer:hover { border-color: var(--neon); color: var(--neon); box-shadow: 0 0 10px var(--neon); }
+
+/* AUTH/AGE OVERLAYS */
+.age-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: flex; align-items: center; justify-content: center; z-index: 5000; }
+.age-card { background: #000; padding: 40px; border-radius: 12px; border: 1px solid #222; text-align: center; color: #fff; max-width: 450px; width: 90%; position: relative; }
+.age-card h2 { font-family: 'Bebas Neue'; font-size: 2.5rem; margin: 20px 0; letter-spacing: 2px; }
+
+/* SIDE PANEL */
+.side-panel { position: fixed; right: -400px; top: 0; width: 380px; height: 100%; background: #fff; border-left: 1px solid #eee; z-index: 2000; transition: 0.4s; padding: 20px; display: flex; flex-direction: column; }
+.side-panel.active { right: 0; }
+.toast-msg { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: #000; color: var(--neon); padding: 15px 30px; border-radius: 50px; transition: 0.5s; z-index: 3000; border: 1px solid var(--neon); }
+.toast-msg.show { bottom: 30px; }

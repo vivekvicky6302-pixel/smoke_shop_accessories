@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smoke Shop Accessories | Dallas Wholesale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="agegate" class="age-overlay">
+        <div class="age-card">
+            <div class="neon-wrapper">
+                <a href="#" class="logo-main neon-text">SMOKE SHOP ACCESSORIES</a>
+            </div>
+            <h2>AGE VERIFICATION</h2>
+            <p>You must be 21 or older to enter.</p>
+            <div class="age-btn-row" style="display:flex; gap:10px; justify-content:center; margin-top:20px;">
+                <button id="yesbutton" class="btn-glow">I AM 21+</button>
+                <button onclick="window.location.href='https://google.com'" class="btn-glow" style="border-color:#444;">EXIT</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="authModal" class="age-overlay" style="display:none; z-index: 6000;">
+        <div class="age-card">
+            <span onclick="closeAuthModal()" style="position: absolute; right: 20px; top: 15px; cursor:pointer; font-size: 2rem; color: #fff;">×</span>
+            <h2 id="modalTitle" style="color: var(--neon);">LOGIN</h2>
+            
+            <div id="loginSection">
+                <input type="text" id="authEmail" class="btn-glow" style="width:100%; background: #111; text-align: left; margin-bottom:15px; text-transform:none; color: #fff;" placeholder="Username (Email)">
+                <input type="password" id="authPass" class="btn-glow" style="width:100%; background: #111; text-align: left; margin-bottom:20px; color: #fff;" placeholder="Password">
+                <button class="btn-glow" id="loginBtn" style="width:100%; border-color: var(--neon); color: var(--neon);" onclick="handleLogin()">LOGIN</button>
+                <p id="regPrompt" style="font-size: 0.8rem; margin-top: 15px;">New user? <a href="#" onclick="toggleAuthMode('reg')" style="color: var(--neon); text-decoration: none;">Register here</a></p>
+            </div>
+
+            <div id="regSection" style="display:none; text-align: left;">
+                <input type="text" id="regName" placeholder="Full Name" class="btn-glow" style="width:100%; margin-bottom: 10px; background: #111; color: #fff;">
+                <input type="email" id="regEmail" placeholder="Email Address" class="btn-glow" style="width:100%; margin-bottom: 10px; background: #111; color: #fff;">
+                <input type="text" id="regPhone" placeholder="Phone Number" class="btn-glow" style="width:100%; margin-bottom: 10px; background: #111; color: #fff;">
+                <input type="password" id="regPass" placeholder="Password" class="btn-glow" style="width:100%; margin-bottom: 10px; background: #111; color: #fff;">
+                <div id="wholesaleFields" style="display:none;">
+                    <input type="text" id="regTaxId" placeholder="Tax ID (Required)" class="btn-glow" style="width:100%; margin-bottom: 10px; background: #111; color: #fff;">
+                </div>
+                <button class="btn-glow" style="width:100%; border-color: var(--neon); color: var(--neon);" onclick="handleRegister()">REGISTER</button>
+                <p style="font-size: 0.8rem; margin-top: 15px; text-align: center;"><a href="#" onclick="toggleAuthMode('login')" style="color: var(--neon); text-decoration: none;">Back to Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainsite" style="display:none;">
+        <header id="mainHeader" class="navbar">
+            <div class="container nav-flex">
+                <div class="neon-wrapper">
+                    <a href="index.html" class="logo-main neon-text">SMOKE SHOP ACCESSORIES</a>
+                </div>
+                <div class="search-container enlarged-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchinput" placeholder="Search by item name...">
+                </div>
+                <div class="nav-right">
+                    <div class="dropdown">
+                        <button class="btn-glow header-btn">LOGIN / REGISTER <i class="fas fa-chevron-down"></i></button>
+                        <div class="dropdown-content">
+                            <a href="#" onclick="openAuthModal('wholesale')">Wholesale Access</a>
+                            <a href="#" onclick="openAuthModal('retail')">Retail Customer</a>
+                        </div>
+                    </div>
+                    <button id="cartToggle" class="btn-glow header-btn">
+                        <i class="fas fa-shopping-bag"></i> CART (<span id="cartnum">0</span>)
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="cat-bar">
+            <div class="container cat-flex">
+                <button class="cat-tab btn-glow active">ALL PRODUCTS</button>
+                <button class="cat-tab btn-glow">GRINDERS</button>
+                <button class="cat-tab btn-glow">VAPES</button>
+                <button class="cat-tab btn-glow">GLASS</button>
+            </div>
+        </div>
+
+        <main class="container main-content">
+            <div id="productlist" class="product-grid"></div>
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-grid">
+                <div class="footer-col">
+                    <h3>VISIT US</h3>
+                    <p>11029 Harry Hines Blvd, Suite B105<br>Dallas, TX 75229</p>
+                    <button onclick="openmap()" class="btn-glow-footer">DIRECTIONS</button>
+                </div>
+                <div class="footer-col text-center">
+                    <h3>STORE HOURS</h3>
+                    <p>Mon - Sat: 10:00 AM - 6:30 PM<br>Sunday: Closed</p>
+                </div>
+                <div class="footer-col text-right">
+                    <h3>CONTACT</h3>
+                    <p>(972) 331-5706<br>Tax ID Required for Wholesale</p>
+                </div>
+            </div>
+        </footer>
+
+        <div id="cartPanel" class="side-panel">
+            <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid #333; padding-bottom: 15px;">
+                <h3 style="font-family: 'Bebas Neue';">YOUR CART</h3>
+                <span id="closeCart" style="cursor:pointer; font-size:1.5rem;">×</span>
+            </div>
+            <div id="cartItems" class="cart-scroll-area" style="flex-grow:1; overflow-y:auto; padding: 20px 0;"></div>
+            <div class="panel-footer" style="border-top: 1px solid #333; padding-top: 15px;">
+                <div class="total-box" style="font-weight:800; margin-bottom:15px; font-size: 1.2rem; display: flex; justify-content: space-between;">
+                    <span>TOTAL:</span>
+                    <span>$<span id="cartTotal">0.00</span></span>
+                </div>
+                <button class="btn-glow" style="width:100%; border-color: var(--neon); color: var(--neon);" onclick="handleCheckout()">CHECKOUT</button>
+            </div>
+        </div>
+        <div id="toast" class="toast-msg"><i class="fas fa-check-circle"></i> Added to cart</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
